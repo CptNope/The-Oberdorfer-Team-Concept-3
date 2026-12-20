@@ -1,6 +1,6 @@
 # IDX and listing data: options still to decide
 
-**Status:** open decision, 2026-10-22. **MLS:** MLS Property Information Network (MLS PIN).
+**Status:** decided 2026-12-11: option G, a direct MLS PIN feed built as the team's own IDX (the `ot-idx` plugin), under the *Custom IDX Development and Pilot Collaboration Agreement* signed by Jeremy Anderson Tech LLC, REWAP Brokerage LLC and the Oberdorfer Team (last signature December 11, 2026). REWAP applies for MLS PIN Broker Data Access ($100 a month); the request went to MLS PIN Data Services on 2026-12-11. Display rules and launch steps: `docs/idx-compliance.md`. The comparison below is kept for the record. **MLS:** MLS Property Information Network (MLS PIN).
 
 **Sources:**
 - *Real Estate Technology Launch Options* (JAT, October 17, 2026, https://cptnope.github.io/The-Oberdorfer-Team-2/), which compares 18 platforms.

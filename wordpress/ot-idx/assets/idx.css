@@ -1,0 +1,31 @@
+/* Oberdorfer IDX: the few rules the design system does not already have. Tokens only. */
+
+.idx-notice {
+  border-top: 1px solid var(--rule-gold);
+  padding-top: var(--space-5);
+  color: var(--text-muted);
+  max-width: var(--measure);
+}
+.idx-notice p { margin: 0; }
+.idx-notice a { color: inherit; }
+
+.idx-more > summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem; /* 44px target */
+  color: var(--ot-gold-ink);
+}
+.idx-more > summary::-webkit-details-marker { display: none; }
+.idx-more > summary::after { content: "+"; font-size: 1.1em; }
+.idx-more[open] > summary::after { content: "\2212"; }
+.idx-more > summary:focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+
+.ot-idx-page .listing-card__courtesy { overflow-wrap: anywhere; }
+.ot-idx-page .gallery img { width: 100%; height: 100%; object-fit: cover; }
+.ot-idx-page .listing-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* A photo MLS PIN cannot serve leaves the card's background, not its alt text over the badge. */
+.listing-card__media img[referrerpolicy], .gallery img[referrerpolicy] { color: transparent; }
