@@ -11,6 +11,7 @@ __pycache__/
 # WordPress build: release zips are GitHub release assets; the theme's design-system copies are made by tools/build_wp.py
 wordpress/dist/oberdorfer.zip
 wordpress/dist/ot-core.zip
+wordpress/dist/ot-idx.zip
 wordpress/oberdorfer/assets/css/tokens.css
 wordpress/oberdorfer/assets/css/base.css
 wordpress/oberdorfer/assets/css/components.css

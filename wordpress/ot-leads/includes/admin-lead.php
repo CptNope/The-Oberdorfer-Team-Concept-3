@@ -31,6 +31,7 @@ const OT_EVENT_LABELS = array(
 	'touch'        => 'Logged',
 	'merged'       => 'Merged a duplicate',
 	'booking'      => 'Booked call',
+	'idx_listing'  => 'Asked about an MLS listing',
 );
 
 function ot_leads_event_text( $e ) {
@@ -64,6 +65,9 @@ function ot_leads_event_text( $e ) {
 			return ot_leads_booking_event_text( $p );
 		case 'crm_failed':
 			return esc_html( ( $p['connector'] ?? '' ) . ': ' . ( $p['error'] ?? '' ) );
+		case 'idx_listing': // from ot-idx: a reference to the listing, never a copy of it
+			$t = trim( 'MLS ' . ( $p['mls'] ?? '' ) . ( ! empty( $p['address'] ) ? ' · ' . $p['address'] : '' ) . ( ! empty( $p['price'] ) ? ' · $' . number_format( (float) $p['price'] ) : '' ) . ( ! empty( $p['office'] ) ? ' · listed by ' . $p['office'] : '' ) );
+			return ! empty( $p['url'] ) ? '<a href="' . esc_url( $p['url'] ) . '" target="_blank" rel="noopener">' . esc_html( $t ) . '</a>' : esc_html( $t );
 	}
 	return esc_html( implode( ' · ', array_filter( array_map( fn( $v ) => is_scalar( $v ) ? (string) $v : '', $p ) ) ) );
 }

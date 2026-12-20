@@ -11,7 +11,8 @@ theme-overrides.json) and wordpress/ot-core/ (plugin PHP). This script, safe to 
   3. snapshots the researched content (tools/data/communities.json, the agents in
      tools/build_site.py, page titles and descriptions from the prototype in site/) into
      wordpress/ot-core/data/content.json for the importer;
-  4. zips them to wordpress/dist/oberdorfer.zip, ot-core.zip and ot-leads.zip (the lead plugin).
+  4. zips them to wordpress/dist/oberdorfer.zip, ot-core.zip, ot-leads.zip (the lead plugin) and
+     ot-idx.zip (the MLS PIN IDX plugin, versioned on its own).
 Contract between the two: docs/wordpress-build.md.
 """
 import copy, html, json, os, re, shutil, sys, zipfile
@@ -234,8 +235,9 @@ def main():
     a = zip_dir(THEME, "oberdorfer")
     b = zip_dir(CORE, "ot-core")
     c = zip_dir(os.path.join(ROOT, "wordpress", "ot-leads"), "ot-leads")
+    d = zip_dir(os.path.join(ROOT, "wordpress", "ot-idx"), "ot-idx")  # the team's own MLS PIN IDX (its own version)
     print(f"content: {len(data['communities'])} communities, {len(data['agents'])} agents, {len(data['pages'])} pages")
-    for p in (a, b, c):
+    for p in (a, b, c, d):
         print("wrote", os.path.relpath(p, ROOT), os.path.getsize(p), "bytes")
 
 

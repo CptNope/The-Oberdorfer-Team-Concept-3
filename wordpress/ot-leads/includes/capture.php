@@ -157,6 +157,11 @@ function ot_leads_split_name( $name ) {
 function ot_leads_parse_context( $ctx ) {
 	$ctx = sanitize_text_field( (string) $ctx );
 	list( $kind, $detail ) = array_pad( explode( ':', $ctx, 2 ), 2, '' );
+	// Other plugins can claim a context kind (ot-idx: "idx:<MLS number>" on its listing pages).
+	$claimed = apply_filters( 'ot_leads_parse_context', null, $kind, $detail );
+	if ( is_array( $claimed ) && 5 === count( $claimed ) && isset( OT_LEAD_TYPES[ $claimed[0] ] ) ) {
+		return array_values( $claimed );
+	}
 	$towns   = array();
 	$listing = 0;
 	$agent   = '';
